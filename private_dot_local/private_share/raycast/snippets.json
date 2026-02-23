@@ -32,6 +32,10 @@
     "text": "/var/lib/rancher/rke2/bin/ctr --address /run/k3s/containerd/containerd.sock -n k8s.io image ls"
   },
   {
+    "name": "date unix epoch to human timestamp",
+    "text": "date -jf \"%s\" \"{clipboard}{cursor}\" +\"%Y-%m-%d %H:%M\""
+  },
+  {
     "name": "fish batch mv rename",
     "text": "for i in *.foo{cursor}\n    mv -v -- $i (string replace -r '\\.foo$' .bar $i)\nend"
   },
@@ -42,6 +46,11 @@
   {
     "name": "git rebase all past commits preserving timestamps",
     "text": "git -c rebase.instructionFormat='%s%nexec GIT_COMMITTER_DATE=\"%cD\" GIT_AUTHOR_DATE=\"%aD\" git commit [-S] --amend --no-edit --reset-author' rebase [-i] [--root]"
+  },
+  {
+    "keyword": "gitroot",
+    "name": "git root",
+    "text": "(git rev-parse --show-toplevel)/"
   },
   {
     "keyword": "golangbuild",
@@ -57,8 +66,22 @@
     "text": "ip addr | grep -E '([0-9]{1,3}\\.){3}[0-9]{1,3}'"
   },
   {
-    "name": "jj mine not merged yet",
-    "text": "jj log -r 'mine()&all()~..trunk()'"
+    "name": "jj log mine unmerged",
+    "tags": [
+      "jj",
+      "jujutsu"
+    ],
+    "text": "jj log -r 'mine()~..trunk()'"
+  },
+  {
+    "name": "jj log unmerged",
+    "tags": [
+      "jj",
+      "jujutsu"
+    ],
+    "text": "jj log -r 'all()~::trunk()'"
+  },
+  {
   },
   {
     "name": "kubectl all nodeports",
@@ -73,8 +96,19 @@
     "text": "begin; set -lx pod debug-(date +%s); kubectl run --restart=Never --image=curlimages/curl $pod -- curl -fsSL {cursor} ; kubectl wait --for=create pod/$pod; kubectl logs --follow $pod; kubectl delete pod $pod; end"
   },
   {
+    "name": "kubectl debug node interactive",
+    "tags": [
+      "kubectl"
+    ],
+    "text": "kubectl debug -it --image=busybox (kubectl get nodes -o name | fzf --height=~50% --style=full) --profile=sysadmin -- chroot /host"
+  },
+  {
     "name": "kubectl get all namespaced resources in ns",
     "text": "kubectl api-resources --verbs=list --namespaced -o name | xargs -n 1 kubectl get --show-kind --ignore-not-found -n {cursor}"
+  },
+  {
+    "name": "kubectl get pods by node - interactive",
+    "text": "kubectl get pods --field-selector spec.nodeName=(kubectl get nodes -o name | fzf | awk -F'/' '{print $2}') -A"
   },
   {
     "name": "kubectl go-template secret by index",
@@ -94,7 +128,7 @@
   },
   {
     "name": "kubectl node-shell fzf interactive",
-    "text": "kubectl node-shell (kubectl get nodes -o name | fzf)"
+    "text": "kubectl node-shell (kubectl get nodes -o name | fzf | awk -F'/' '{print $2}')"
   },
   {
     "name": "kubectl port-forward in bg",
@@ -105,8 +139,25 @@
     "text": "kubectl get pod -n {cursor} -o yaml | kubectl replace --force -f -"
   },
   {
+    "name": "kubectl@k3s usage",
+    "text": "/var/lib/rancher/k3s/data/current/bin/kubectl --kubeconfig=/etc/rancher/k3s/k3s.yaml "
+  },
+  {
     "name": "kubectl@rke2 usage",
     "text": "/var/lib/rancher/rke2/bin/kubectl --kubeconfig=/etc/rancher/rke2/rke2.yaml"
+  },
+  {
+    "name": "mise venv",
+    "tags": [
+      "mise",
+      "python",
+      "venv"
+    ],
+    "text": "[env]\n_.python.venv = { path = \".venv\", create = true }\n[tools]\npython = \"{{ get_env(name='PYTHON_VERSION', default='3.12.13') }}\""
+  },
+  {
+    "name": "nginx access log most common ip",
+    "text": "cat /var/log/nginx/access.log | awk '{print $1}' | sort | uniq -c | sort -nr"
   },
   {
     "name": "openssl check expiry of domain",
