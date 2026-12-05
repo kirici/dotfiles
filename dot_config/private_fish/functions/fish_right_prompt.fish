@@ -23,6 +23,10 @@ end
 
 function openstack_status
   set -l os_cloud $OS_CLOUD
+  if [ -z os_cloud ]
+    echo (set_color white)
+    return
+  end
   set -l os_region (yq ".clouds.$os_cloud.region_name" ~/.config/openstack/clouds.yaml 2>/dev/null)
   [ -z $os_region ]; and set -l os_region '-'
   echo (set_color red)" "(set_color brred)$OS_CLOUD(set_color white).(set_color red)$os_region(set_color normal)
