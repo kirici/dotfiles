@@ -13,6 +13,12 @@ behavior = "drop"
 backend = "ssh"
 key = "~/.ssh/{{ .sshkey }}.pub"
 
+[[--scope]]
+--when.repositories = ["~/projects/github", "~/.local/share/chezmoi"]
+[--scope.user]
+name = "kirici"
+email = "74684021+kirici@users.noreply.github.com"
+
 [aliases]
 la = ["log", "-r", "all()"]
 
