@@ -6,10 +6,17 @@ email = {{ .email | quote }}
 default-command = "status"
 editor = "nvim +star"
 
+# Configure signing backend as before, but lazily signing only on push.
 [signing]
-behavior = "own"
+# Avoid doing any signing on commit creation
+behavior = "drop"
 backend = "ssh"
 key = "~/.ssh/{{ .sshkey }}.pub"
 
 [aliases]
 la = ["log", "-r", "all()"]
+
+[revsets]
+# Sign all non-signed commits on push
+# Could be "~signed()", or any other revset
+git-sign-on-push = "~signed() & mine()"
