@@ -13,3 +13,5 @@ set -gx DOWNLOADS $HOME/Downloads/
 set -gx EZA_COLORS "uu=0:gu=0:uR=31:gR=31:da=38;5;248:oc=0"
 
 set -gx KUBECOLOR_OBJ_FRESH "8h"
+
+set -gx LIMA_HOME $XDG_DATA_HOME/lima
