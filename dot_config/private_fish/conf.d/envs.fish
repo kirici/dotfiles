@@ -1,6 +1,18 @@
 set -gx EDITOR "nvim"
 set -gx PAGER "less -FRX"
 set -gx LESSHISTFILE "/dev/null"
+
+# XDG Base Directory Spec lite
+# Respect values already set by the environment (e.g. a parent process or launchd), otherwise fall back to the spec
+# defaults. macOS sets none of these natively, so most tools would otherwise write to ~/Library or dotfiles in $HOME.
+set -q XDG_CACHE_HOME || set -gx XDG_CACHE_HOME $HOME/.cache
+set -q XDG_CONFIG_HOME || set -gx XDG_CONFIG_HOME $HOME/.config
+set -q XDG_DATA_HOME || set -gx XDG_DATA_HOME $HOME/.local/share
+set -q XDG_STATE_HOME || set -gx XDG_STATE_HOME $HOME/.local/state
+# Tools won't create these on their own, and some fail instead of falling back when the parent directory is missing.
+for dir in $XDG_CONFIG_HOME $XDG_DATA_HOME $XDG_STATE_HOME $XDG_CACHE_HOME
+    test -d $dir || mkdir -p $dir
+end
 set -gx GIT_CONFIG_GLOBAL $XDG_CONFIG_HOME/git/.gitconfig
 
 set -gx GOPATH $XDG_DATA_HOME/go
